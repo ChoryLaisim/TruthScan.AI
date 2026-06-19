@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TruthScan AI</title>
+    <style>
+      :root {
+        --bg: #0b1120;
+        --surface: #0f172a;
+        --surface-2: #111827;
+        --text: #e5eefc;
+        --muted: #9db0cf;
+        --primary: #3b82f6;
+        --secondary: #8b5cf6;
+        --border: rgba(148, 163, 184, 0.18);
+        --shadow: 0 10px 35px rgba(15, 23, 42, 0.5);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: Inter, "Segoe UI", Roboto, sans-serif;
+        background:
+          radial-gradient(
+            circle at top,
+            rgba(59, 130, 246, 0.12),
+            transparent 20%
+          ),
+          var(--bg);
+        color: var(--text);
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .container {
+        width: min(1120px, 92vw);
+        margin: 0 auto;
+      }
+
+      header {
+        padding: 18px 0;
+        position: sticky;
+        top: 0;
+        background: rgba(11, 17, 32, 0.75);
+        backdrop-filter: blur(12px);
+        z-index: 10;
+      }
+
+      nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 700;
+        letter-spacing: 0.2px;
+      }
+
+      .brand-badge {
+        width: 48px;
+        height: 48px;
+        display: grid;
+        place-items: center;
+        border-radius: 14px;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        color: white;
+        font-size: 1rem;
+        font-weight: 800;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 18px;
+        color: var(--muted);
+      }
+
+      .nav-links a:hover {
+        color: white;
+      }
+
+      .hero {
+        padding: 90px 0 70px;
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 48px;
+        align-items: center;
+      }
+
+      .hero h1 {
+        font-size: clamp(3rem, 4vw, 4.5rem);
+        line-height: 1;
+        margin-bottom: 18px;
+      }
+
+      .hero p {
+        color: var(--muted);
+        font-size: 1rem;
+        line-height: 1.7;
+        margin-bottom: 26px;
+      }
+
+      .hero-actions {
+        display: flex;
+        gap: 12px;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px 18px;
+        border-radius: 999px;
+        font-weight: 600;
+        transition: transform 0.2s ease;
+      }
+
+      .btn:hover {
+        transform: translateY(-1px);
+      }
+
+      .btn-primary {
+        background: linear-gradient(90deg, var(--primary), var(--secondary));
+        color: white;
+      }
+
+      .btn-outline {
+        border: 1px solid var(--border);
+        color: var(--text);
+      }
+
+      .hero-card {
+        background: linear-gradient(
+          180deg,
+          rgba(15, 23, 42, 0.98),
+          rgba(17, 24, 39, 0.98)
+        );
+        border: 1px solid var(--border);
+        border-radius: 28px;
+        padding: 22px;
+        box-shadow: var(--shadow);
+      }
+
+      .hero-panel {
+        background: linear-gradient(
+          135deg,
+          rgba(37, 99, 235, 0.18),
+          rgba(139, 92, 246, 0.12)
+        );
+        border-radius: 22px;
+        padding: 22px;
+        min-height: 420px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 18px;
+      }
+
+      .metric {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid var(--border);
+        padding: 14px 16px;
+        border-radius: 16px;
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+        margin-top: 10px;
+      }
+
+      .stat {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 18px 14px;
+        text-align: center;
+      }
+
+      .stat strong {
+        display: block;
+        font-size: 1.6rem;
+        margin-bottom: 6px;
+      }
+
+      section {
+        padding: 44px 0;
+      }
+
+      .section-title {
+        font-size: 2rem;
+        margin-bottom: 18px;
+      }
+
+      .feature-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+
+      .feature-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        padding: 22px;
+      }
+
+      .feature-card h3 {
+        margin-bottom: 10px;
+      }
+
+      .feature-card p {
+        color: var(--muted);
+        line-height: 1.6;
+      }
+
+      footer {
+        padding: 36px 0 48px;
+        color: var(--muted);
+        text-align: center;
+      }
+
+      @media (max-width: 900px) {
+        .hero {
+          grid-template-columns: 1fr;
+        }
+
+        .feature-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .nav-links {
+          display: none;
+        }
+
+        .hero {
+          padding-top: 58px;
+        }
+
+        .hero-actions {
+          flex-direction: column;
+        }
+
+        .stats {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <nav>
+          <a class="brand" href="#">
+            <div class="brand-badge">TS</div>
+            <span>TruthScan AI</span>
+          </a>
+          <div class="nav-links">
+            <a href="#features">Features</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container">
+          <div>
+            <h1>Detect AI-generated content with confidence.</h1>
+            <p>
+              TruthScan AI helps teams verify images, documents, and media with
+              advanced analysis tools designed for accuracy, speed, and trust.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#contact">Get Started</a>
+              <a class="btn btn-outline" href="#features">Explore Features</a>
+            </div>
+            <div class="stats">
+              <div class="stat">
+                <strong>98.7%</strong>
+                <span>Accuracy</span>
+              </div>
+              <div class="stat">
+                <strong>2.4s</strong>
+                <span>Avg. Scan Time</span>
+              </div>
+              <div class="stat">
+                <strong>24/7</strong>
+                <span>Monitoring</span>
+              </div>
+            </div>
+          </div>
+          <div class="hero-card">
+            <div class="hero-panel">
+              <div class="metric">
+                <span>AI Detection Score</span>
+                <strong>94%</strong>
+              </div>
+              <div class="metric">
+                <span>Content Integrity</span>
+                <strong>Verified</strong>
+              </div>
+              <div class="metric">
+                <span>Risk Level</span>
+                <strong>Low</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="features">
+        <div class="container">
+          <h2 class="section-title">Why teams use TruthScan AI</h2>
+          <div class="feature-grid">
+            <div class="feature-card">
+              <h3>Image Analysis</h3>
+              <p>
+                Review visual inconsistencies, metadata signals, and synthetic
+                patterns.
+              </p>
+            </div>
+            <div class="feature-card">
+              <h3>Document Verification</h3>
+              <p>
+                Check digital documents for authenticity, manipulation, and
+                trust indicators.
+              </p>
+            </div>
+            <div class="feature-card">
+              <h3>Fast Reporting</h3>
+              <p>
+                Deliver clear insights and actionable results for teams,
+                clients, and stakeholders.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="about">
+        <div class="container">
+          <h2 class="section-title">Built for trust</h2>
+          <p style="color: var(--muted); line-height: 1.8; max-width: 760px">
+            TruthScan AI combines detection models and verification workflows to
+            help organizations assess digital content with more clarity and
+            confidence.
+          </p>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="container">
+          <div class="feature-card" style="text-align: center">
+            <h2 class="section-title" style="margin-bottom: 10px">
+              Ready to verify what matters?
+            </h2>
+            <p style="color: var(--muted); margin-bottom: 18px">
+              Contact our team to learn how TruthScan AI fits your workflow.
+            </p>
+            <a class="btn btn-primary" href="mailto:hello@truthscan.ai"
+              >hello@truthscan.ai</a
+            >
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">© 2026 TruthScan AI. All rights reserved.</div>
+    </footer>
+  </body>
+</html>
